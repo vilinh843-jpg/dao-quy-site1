@@ -159,12 +159,8 @@
       background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
     }
     .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 32px;
-      align-items: center;
+      max-width: 780px;
     }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
 
     .hero h1 {
       font-size: clamp(2rem, 4.4vw, 3.1rem);
@@ -187,40 +183,6 @@
       color: var(--muted);
     }
     .hero-stats strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; color: var(--fg); }
-
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-    }
-    .hero-card .scene-label {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-    .scene-box {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      margin-bottom: 12px;
-    }
-    .hero-quote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.96rem;
-      color: var(--muted);
-      margin: 0;
-    }
 
     /* Grids & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -471,19 +433,6 @@
             <div><strong>100% Minh Bạch</strong>1d20 &amp; XML State</div>
           </div>
         </div>
-
-        <aside class="hero-card" aria-label="Xem trước một lượt chơi">
-          <div class="scene-label">XEM TRƯỚC LƯỢT CHƠI TRONG GEMINI</div>
-          <div class="scene-box">【Trung Châu · Thanh Khê Trấn — Quán Trọ Thanh Phong】
-• Thời gian  : Đại Huyền 312 · Ngày 12/7 · Giờ Dậu
-• Tầng cảnh  : Dương Gian · Độ âm khí: Nhẹ
-• Trạng thái : Tâm Cảnh 78/100 [Thanh Minh] | HP 172/172
-• Hiện diện  : Thẩm Lãng, Chưởng Quầy Tống, 2 khách thương</div>
-          <p class="hero-quote">
-            "Trà trong chén đã nguội, tàn hương trên án cũng vừa đứt một đoạn. Ngoài hiên mưa phùn lất phất,
-            lá bùa vàng dán sau khung cửa gỗ bỗng khẽ rung lên dù không hề có gió."
-          </p>
-        </aside>
       </div>
     </section>
 
