@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" data-layer="duong">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,8 +41,15 @@
       --ring: #DFB15B;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -54,12 +62,28 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
     }
 
-    a { color: inherit; text-decoration: none; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
       outline: 2px solid var(--ring);
       outline-offset: 2px;
     }
@@ -73,6 +97,7 @@
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
+
     .nav-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -83,6 +108,7 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .brand {
       display: flex;
       align-items: center;
@@ -91,6 +117,7 @@
       font-weight: 700;
       font-size: 1.12rem;
     }
+
     .nav-links {
       display: flex;
       flex-wrap: wrap;
@@ -100,7 +127,10 @@
       font-weight: 600;
       color: var(--muted);
     }
-    .nav-links a:hover { color: var(--accent); }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
     .btn {
       display: inline-flex;
@@ -118,14 +148,25 @@
       cursor: pointer;
       transition: border-color 180ms ease, background-color 180ms ease, transform 120ms ease;
     }
-    .btn:hover { border-color: var(--accent); }
-    .btn:active { transform: translateY(1px); }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-fg);
     }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
 
     /* Sections */
     .wrap {
@@ -138,7 +179,10 @@
       padding: 64px 0;
       border-bottom: 1px solid var(--border);
     }
-    section:last-of-type { border-bottom: 0; }
+
+    section:last-of-type {
+      border-bottom: 0;
+    }
 
     .eyebrow {
       font-size: 0.82rem;
@@ -149,15 +193,31 @@
       margin-bottom: 8px;
     }
 
-    h1, h2, h3 { font-family: var(--font-serif); margin-top: 0; line-height: 1.25; }
-    .sec-title { font-size: clamp(1.55rem, 3vw, 2.05rem); margin-bottom: 10px; }
-    .sec-lead { color: var(--muted); max-width: 68ch; margin: 0 0 28px; }
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-serif);
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    .sec-title {
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      margin-bottom: 10px;
+    }
+
+    .sec-lead {
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 28px;
+    }
 
     /* Hero */
     .hero {
       padding: 72px 0 68px;
       background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
     }
+
     .hero-grid {
       max-width: 780px;
     }
@@ -166,13 +226,21 @@
       font-size: clamp(2rem, 4.4vw, 3.1rem);
       margin-bottom: 14px;
     }
+
     .hero p {
       font-size: 1.06rem;
       color: var(--muted);
       margin: 0 0 24px;
       max-width: 58ch;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
     .hero-stats {
       display: flex;
       flex-wrap: wrap;
@@ -182,14 +250,49 @@
       font-size: 0.88rem;
       color: var(--muted);
     }
-    .hero-stats strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; color: var(--fg); }
+
+    .hero-stats strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--fg);
+    }
 
     /* Grids & Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .card {
       background: var(--card);
@@ -198,8 +301,17 @@
       padding: 20px;
       box-shadow: var(--shadow);
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
 
     .pill {
       display: inline-block;
@@ -210,8 +322,16 @@
       font-size: 0.78rem;
       font-weight: 700;
     }
-    .pill.accent { border-color: var(--accent); color: var(--accent); }
-    .pill.gold { border-color: var(--gold); color: var(--gold); }
+
+    .pill.accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill.gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
 
     /* Tâm Cảnh Strip */
     .tc-strip {
@@ -220,16 +340,38 @@
       gap: 12px;
       margin-top: 20px;
     }
-    @media (max-width: 780px) { .tc-strip { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (max-width: 780px) {
+      .tc-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .tc-tile {
       background: var(--bg-alt);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 14px;
     }
-    .tc-tile .range { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700; }
-    .tc-tile h4 { margin: 4px 0 6px; font-family: var(--font-serif); font-size: 1rem; }
-    .tc-tile p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    .tc-tile .range {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tc-tile h4 {
+      margin: 4px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+    }
+
+    .tc-tile p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
 
     /* Interactive Map */
     .map-shell {
@@ -237,7 +379,12 @@
       grid-template-columns: 320px 1fr;
       gap: 18px;
     }
-    @media (max-width: 820px) { .map-shell { grid-template-columns: 1fr; } }
+
+    @media (max-width: 820px) {
+      .map-shell {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .region-tab {
       width: 100%;
@@ -255,14 +402,27 @@
       gap: 8px;
       transition: border-color 160ms ease, background-color 160ms ease;
     }
-    .region-tab:hover { border-color: var(--accent); }
+
+    .region-tab:hover {
+      border-color: var(--accent);
+    }
+
     .region-tab.active {
       border-color: var(--accent);
       background: var(--bg-alt);
       box-shadow: inset 3px 0 0 var(--accent);
     }
-    .region-tab .rn { font-family: var(--font-serif); font-weight: 700; font-size: 0.95rem; }
-    .region-tab .rm { font-size: 0.78rem; color: var(--muted); }
+
+    .region-tab .rn {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .region-tab .rm {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
 
     .area-item {
       padding: 13px 15px;
@@ -271,6 +431,7 @@
       background: var(--bg-alt);
       margin-bottom: 10px;
     }
+
     .area-head {
       display: flex;
       flex-wrap: wrap;
@@ -278,9 +439,27 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-    .area-name { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; }
-    .area-layer { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 3px; }
-    .area-item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    .area-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .area-layer {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .area-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
 
     /* Factions & Realms */
     .realm-bar {
@@ -289,8 +468,19 @@
       gap: 10px;
       margin-bottom: 24px;
     }
-    @media (max-width: 900px) { .realm-bar { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 520px) { .realm-bar { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (max-width: 900px) {
+      .realm-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .realm-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .realm-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -298,19 +488,49 @@
       padding: 12px;
       text-align: center;
     }
-    .realm-box .num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold); font-weight: 700; }
-    .realm-box .rname { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; margin: 3px 0; }
-    .realm-box .rdesc { font-size: 0.8rem; color: var(--muted); }
 
-    .faction-list { display: grid; gap: 10px; margin-top: 10px; }
+    .realm-box .num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .realm-box .rname {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 3px 0;
+    }
+
+    .realm-box .rdesc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .faction-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
     .faction-row {
       padding: 10px 12px;
       border-radius: 7px;
       background: var(--bg-alt);
       border: 1px solid var(--border);
     }
-    .faction-row strong { font-family: var(--font-serif); display: block; margin-bottom: 2px; }
-    .faction-row span { font-size: 0.86rem; color: var(--muted); }
+
+    .faction-row strong {
+      font-family: var(--font-serif);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .faction-row span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
 
     /* Profile Builder */
     .builder-grid {
@@ -319,13 +539,39 @@
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 860px) { .builder-grid { grid-template-columns: 1fr; } }
 
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
+    @media (max-width: 860px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
       padding: 9px 11px;
       border-radius: 7px;
@@ -335,7 +581,11 @@
       font-family: var(--font-sans);
       font-size: 0.92rem;
     }
-    .field textarea { min-height: 70px; resize: vertical; }
+
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
 
     .output-pre {
       background: var(--bg-alt);
@@ -357,12 +607,20 @@
       border-collapse: collapse;
       font-size: 0.92rem;
     }
-    .cmd-table th, .cmd-table td {
+
+    .cmd-table th,
+    .cmd-table td {
       text-align: left;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
     }
-    .cmd-table th { font-family: var(--font-serif); color: var(--muted); font-size: 0.86rem; }
+
+    .cmd-table th {
+      font-family: var(--font-serif);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
     .cmd-table code {
       font-family: var(--font-mono);
       background: var(--bg-alt);
@@ -382,11 +640,13 @@
     }
   </style>
 </head>
+
 <body>
   <header class="nav">
     <div class="nav-inner">
       <a href="#top" class="brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9" />
           <circle cx="12" cy="7.5" r="1.2" fill="currentColor" />
@@ -397,6 +657,7 @@
 
       <nav class="nav-links" aria-label="Điều hướng">
         <a href="#lore">Thế Giới Quan</a>
+        <a href="#powers">Chủng Tộc &amp; Sức Mạnh</a>
         <a href="#mechanics">Cơ Chế</a>
         <a href="#worldmap">7 Đại Vực</a>
         <a href="#factions">Cảnh Giới &amp; Thế Lực</a>
@@ -427,10 +688,10 @@
             <a href="#worldmap" class="btn">Khám Phá 7 Đại Vực</a>
           </div>
           <div class="hero-stats">
+            <div><strong>4 Chủng Tộc</strong>Nhân · Tiên · Quỷ · Thú</div>
             <div><strong>7 Đại Vực</strong>25 tiểu vùng Thực/Ảo</div>
-            <div><strong>6 Cảnh Giới</strong>3 Đạo Lộ tu luyện</div>
+            <div><strong>6 Cảnh Giới</strong>Cốt Linh &amp; 4 Hệ Sức Mạnh</div>
             <div><strong>9 Thế Lực</strong>Chính · Trung · Tà</div>
-            <div><strong>100% Minh Bạch</strong>1d20 &amp; XML State</div>
           </div>
         </div>
       </div>
@@ -459,17 +720,104 @@
             <h3 style="margin-top:10px;">Biến Cố Thiên Liệt</h3>
             <p>
               Hoàng đế Đại Huyền đời thứ 7 lâm bệnh nan y, tin lời phương sĩ áo đỏ mở tế đàn ở Nam Cương mượn thọ nguyên
-              từ Huyễn Giới. Nghi lễ phản phệ xé rách Thiên Mạc, mở ra <strong>Vết Nứt Chân Huyễn</strong> tại Vô Vọng Đầm.
+              từ Huyễn Giới. Nghi lễ phản phệ xé rách Thiên Mạc, mở ra <strong>Vết Nứt Chân Huyễn</strong> tại Vô Vọng
+              Đầm.
             </p>
           </article>
           <article class="card">
             <span class="pill accent">Hiện Tại · Năm 312</span>
             <h3 style="margin-top:10px;">Thế Cuộc Mong Manh</h3>
             <p>
-              Triều đình suy tàn giao quyền trừ tà cho Khâm Thiên Giám. Ban ngày phố chợ vẫn nhộn nhịp, nhưng mặt trời lặn
-              là nhà nhà dán bùa đóng cửa — hễ thấy sương trắng dâng cao hay đèn lồng đỏ lập lòe là Huyễn Giới đang tràn sang.
+              Triều đình suy tàn giao quyền trừ tà cho Khâm Thiên Giám. Ban ngày phố chợ vẫn nhộn nhịp, nhưng mặt trời
+              lặn
+              là nhà nhà dán bùa đóng cửa — hễ thấy sương trắng dâng cao hay đèn lồng đỏ lập lòe là Huyễn Giới đang tràn
+              sang.
             </p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RACES, BONE AGE & WORLD POWER SYSTEMS -->
+    <section id="powers">
+      <div class="wrap">
+        <div class="eyebrow">Bản Sắc &amp; Tu Luyện</div>
+        <h2 class="sec-title">Tứ Đại Chủng Tộc, Cốt Linh &amp; Hệ Thống Sức Mạnh Thế Giới</h2>
+        <p class="sec-lead">
+          Mỗi sinh linh trong Đại Huyền đều mang <strong>Cốt Linh (Tuổi Cốt)</strong> khắc trong xương tủy — cốt linh
+          càng nhỏ mà cảnh giới càng cao càng được thiên hạ nể sợ là <em>kỳ tài yêu nghiệt</em>.
+        </p>
+
+        <div class="grid-4" style="margin-bottom:24px;">
+          <article class="card">
+            <span class="pill accent">Nhân Tộc</span>
+            <h3 style="margin-top:10px;">Cân Bằng · Ngộ Đạo</h3>
+            <p style="font-size:0.9rem;margin-bottom:8px;"><strong>+1 Ngộ Tính</strong> · Thọ nguyên 90–120 năm.</p>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0;">Dễ luyện kiếm thuật, vẽ phù, tự do đi lại mọi
+              thành trấn; thọ nguyên ban đầu ngắn nên cần đột phá sớm.</p>
+          </article>
+          <article class="card">
+            <span class="pill gold">Tiên Tộc (Trích Tiên)</span>
+            <h3 style="margin-top:10px;">Hậu Duệ Tiên Mạch</h3>
+            <p style="font-size:0.9rem;margin-bottom:8px;"><strong>+2 Linh Lực, -1 Thể</strong> · Thọ 300–500 năm.</p>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0;">Linh căn thượng phẩm, cốt linh trẻ lâu, mạnh Ngự
+              Kiếm &amp; Tiên Pháp; thiên kiếp khắc nghiệt (+2 DC) và bị yêu ma săn linh huyết.</p>
+          </article>
+          <article class="card">
+            <span class="pill">Quỷ Tộc</span>
+            <h3 style="margin-top:10px;">Hóa Quỷ · Bán Quỷ</h3>
+            <p style="font-size:0.9rem;margin-bottom:8px;"><strong>+2 Thần Thức</strong> · Bất lão · Tâm Cảnh 55.</p>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0;">Bẩm sinh nhìn thấu Huyễn Giới, mạnh Huyễn Thuật
+              &amp; Tơ Quỷ Trói; sợ Lôi Pháp/Dương Hỏa (+25% sát thương) và phải ẩn âm khí ở thành lớn.</p>
+          </article>
+          <article class="card">
+            <span class="pill gold">Thú Tộc</span>
+            <h3 style="margin-top:10px;">Yêu Thú Hóa Hình</h3>
+            <p style="font-size:0.9rem;margin-bottom:8px;"><strong>+2 Thể, +1 Thân Pháp, -1 Ngộ</strong> · Thọ 250–400
+              năm.</p>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0;">Hồ Ly, Hắc Hổ, Thanh Xà, Kim Bằng... thể chất vượt
+              trội, có Bán Yêu Hóa; dễ bị pháp khí dò yêu phát hiện chân thân.</p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill accent">Chính Đạo &amp; Tiên Môn</span>
+            <h3 style="margin-top:10px;">Kiếm Thuật · Lôi Pháp · Phù Lục · Đan Đạo</h3>
+            <p style="margin:0;">
+              <strong>Kiếm Thuật:</strong> Thanh Phong Kiếm Quyết, Đào Mộc Trảm, Ngự Kiếm Phi Hành.<br />
+              <strong>Lôi &amp; Phù:</strong> Ngũ Lôi Chính Pháp, Cửu Tiêu Thần Lôi, Hỏa Sát Phù, Kim Quang Hộ Thể &amp;
+              Thanh Tâm Chú.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill">Quỷ Tộc &amp; Quỷ Đạo</span>
+            <h3 style="margin-top:10px;">Huyễn Thuật · Tơ Quỷ Trói · Hấp Hồn · Khống Thi</h3>
+            <p style="margin:0;">
+              <strong>Huyễn Thuật &amp; Khống Chế:</strong> Mê Hồn Ảo Cảnh, Bách Quỷ Dạ Hành Ảnh, <strong>Tơ Quỷ Trói
+                (Âm Ti Triền Thân)</strong> khóa cả Xác lẫn Hồn.<br />
+              <strong>Tà Pháp:</strong> Âm Phong Trảo, Huyết Huyễn Phệ Tâm, Khu Thi Thuật &amp; tiểu Quỷ Vực.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill gold">Thú Tộc &amp; Yêu Đạo</span>
+            <h3 style="margin-top:10px;">Huyết Mạch Yêu Thú · Bán Yêu Hóa · Yêu Hỏa</h3>
+            <p style="margin:0;">
+              <strong>Huyết Mạch:</strong> Hồ Hỏa mê hồn, Hổ Khiếu chấn nhiếp, Xà Độc ăn mòn, Kim Bằng Độn cực
+              tốc.<br />
+              <strong>Cận Chiến:</strong> Yêu Huyết Bộc Phát &amp; Bán Yêu Hóa tăng vọt Thể Phách, cào xé thẳng hai tầng
+              Thực–Ảo.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill gold">Vu Cổ &amp; Tà Môn</span>
+            <h3 style="margin-top:10px;">Bản Mệnh Cổ Độc · Trận Pháp · Giải Nguyền</h3>
+            <p style="margin:0;">
+              <strong>Cổ Độc:</strong> Thực Hồn Cổ, Huyết Tằm ký sinh rút máu Xác &amp; Hồn theo lượt.<br />
+              <strong>Trận &amp; Chú:</strong> Bát Quái Định Thân Trận, Tứ Tượng Khốn Ma, Kính Hoa Thủy Nguyệt phản sát
+              thương &amp; Điên Đảo Càn Khôn.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -480,7 +828,8 @@
         <div class="eyebrow">Điểm Khác Biệt Của Bộ Prompt</div>
         <h2 class="sec-title">Cơ Chế Minh Bạch &amp; Nhập Vai Sâu</h2>
         <p class="sec-lead">
-          Thiết kế chuyên biệt để khắc phục triệt để các bệnh kinh niên của AI Roleplay: trôi chỉ số, NPC biết tuốt, cướp thoại và quên cốt truyện khi chơi dài.
+          Thiết kế chuyên biệt để khắc phục triệt để các bệnh kinh niên của AI Roleplay: trôi chỉ số, NPC biết tuốt,
+          cướp thoại và quên cốt truyện khi chơi dài.
         </p>
 
         <div class="grid-2">
@@ -495,22 +844,28 @@
           <div class="card">
             <h3>2. Tường Lửa Nhận Thức &amp; Thế Giới Tự Vận Động</h3>
             <p>
-              Quản Trò biết mọi thứ nhưng <strong>NPC thì không</strong>: bí mật trong hồ sơ hay chuyện ở Huyễn Giới tuyệt đối không bị lộ vô lý.
-              NPC có lợi ích, định kiến phong kiến và lịch trình riêng — không nịnh bợ, không cướp thoại, không ép chọn A/B cuối lượt.
+              Quản Trò biết mọi thứ nhưng <strong>NPC thì không</strong>: bí mật trong hồ sơ hay chuyện ở Huyễn Giới
+              tuyệt đối không bị lộ vô lý.
+              NPC có lợi ích, định kiến phong kiến và lịch trình riêng — không nịnh bợ, không cướp thoại, không ép chọn
+              A/B cuối lượt.
             </p>
           </div>
           <div class="card">
             <h3>3. Neo Trí Nhớ XML &amp; Lệnh Chuyển Sinh 10 Mục</h3>
             <p>
-              Khối <code>&lt;game_state&gt;</code> chuẩn XML Attributes ở cuối mỗi lượt giữ số liệu chuẩn xác xuyên suốt hàng trăm lượt.
-              Khi chat quá dài, dùng <strong>Lệnh Chuyển Sinh</strong> xuất hồ sơ 10 mục văn bản thuần để sang phòng chat mới không mất 1 chi tiết nào.
+              Khối <code>&lt;game_state&gt;</code> chuẩn XML Attributes ở cuối mỗi lượt giữ số liệu chuẩn xác xuyên suốt
+              hàng trăm lượt.
+              Khi chat quá dài, dùng <strong>Lệnh Chuyển Sinh</strong> xuất hồ sơ 10 mục văn bản thuần để sang phòng
+              chat mới không mất 1 chi tiết nào.
             </p>
           </div>
           <div class="card">
             <h3>4. 6 Lệnh HTML Cổ Trang &amp; Chế Độ /dark</h3>
             <p>
-              Gọi <code>/hud</code>, <code>/map</code>, <code>/sheet</code>, <code>/bestiary</code>, <code>/notice</code>, <code>/shop</code>
-              để AI xuất giao diện HTML+CSS thuần ngay trong phiên chơi; chỉnh độ khắc nghiệt cổ trang bằng <code>/dark nặng | vừa | nhẹ</code>.
+              Gọi <code>/hud</code>, <code>/map</code>, <code>/sheet</code>, <code>/bestiary</code>,
+              <code>/notice</code>, <code>/shop</code>
+              để AI xuất giao diện HTML+CSS thuần ngay trong phiên chơi; chỉnh độ khắc nghiệt cổ trang bằng
+              <code>/dark nặng | vừa | nhẹ</code>.
             </p>
           </div>
         </div>
@@ -546,7 +901,8 @@
         <div class="eyebrow">Bản Đồ Thế Giới Mở</div>
         <h2 class="sec-title">7 Đại Vực · 25 Tiểu Vùng Song Song Thực – Ảo</h2>
         <p class="sec-lead">
-          Chọn từng Đại Vực bên trái và bấm nút <strong>Tầng: Dương Gian / Huyễn Giới</strong> ở góc trên để xem hai mặt hoàn toàn khác nhau của mỗi địa danh.
+          Chọn từng Đại Vực bên trái và bấm nút <strong>Tầng: Dương Gian / Huyễn Giới</strong> ở góc trên để xem hai mặt
+          hoàn toàn khác nhau của mỗi địa danh.
         </p>
 
         <div class="map-shell">
@@ -562,44 +918,78 @@
         <div class="eyebrow">Tu Luyện &amp; Thế Cục</div>
         <h2 class="sec-title">6 Đại Cảnh Giới &amp; 9 Thế Lực</h2>
         <p class="sec-lead">
-          Mỗi đại cảnh giới chia Sơ – Trung – Hậu kỳ; vượt đại cảnh giới cần hoàn thành <strong>Khảo Nghiệm Tâm Ma</strong> trong Huyễn Giới.
+          Mỗi đại cảnh giới chia Sơ – Trung – Hậu kỳ; vượt đại cảnh giới cần hoàn thành <strong>Khảo Nghiệm Tâm
+            Ma</strong> trong Huyễn Giới.
           Khởi đầu bạn có thể làm <strong>Tán Tu</strong> tự do hoặc xuất thân từ 1 trong 9 thế lực.
         </p>
 
         <div class="realm-bar">
-          <div class="realm-box"><div class="num">Cấp 1</div><div class="rname">Dẫn Linh</div><div class="rdesc">Cảm nhận âm dương, vẽ bùa cơ bản</div></div>
-          <div class="realm-box"><div class="num">Cấp 2</div><div class="rname">Khai Nhãn</div><div class="rdesc">Mở Âm Dương Nhãn nhìn Huyễn Giới</div></div>
-          <div class="realm-box"><div class="num">Cấp 3</div><div class="rname">Đạo Cơ</div><div class="rdesc">Bước toàn thân vào Huyễn Giới</div></div>
-          <div class="realm-box"><div class="num">Cấp 4</div><div class="rname">Huyễn Đạo</div><div class="rdesc">Làm chủ Tâm Cảnh, mở Trận Vực</div></div>
-          <div class="realm-box"><div class="num">Cấp 5</div><div class="rname">Phá Vọng</div><div class="rdesc">Chém đứt nhân quả, đối đầu Quỷ Vương</div></div>
-          <div class="realm-box"><div class="num">Cấp 6</div><div class="rname">Vô Tướng</div><div class="rdesc">Chi phối ranh giới Thực – Ảo</div></div>
+          <div class="realm-box">
+            <div class="num">Cấp 1</div>
+            <div class="rname">Dẫn Linh</div>
+            <div class="rdesc">Cảm nhận âm dương, vẽ bùa cơ bản</div>
+          </div>
+          <div class="realm-box">
+            <div class="num">Cấp 2</div>
+            <div class="rname">Khai Nhãn</div>
+            <div class="rdesc">Mở Âm Dương Nhãn nhìn Huyễn Giới</div>
+          </div>
+          <div class="realm-box">
+            <div class="num">Cấp 3</div>
+            <div class="rname">Đạo Cơ</div>
+            <div class="rdesc">Bước toàn thân vào Huyễn Giới</div>
+          </div>
+          <div class="realm-box">
+            <div class="num">Cấp 4</div>
+            <div class="rname">Huyễn Đạo</div>
+            <div class="rdesc">Làm chủ Tâm Cảnh, mở Trận Vực</div>
+          </div>
+          <div class="realm-box">
+            <div class="num">Cấp 5</div>
+            <div class="rname">Phá Vọng</div>
+            <div class="rdesc">Chém đứt nhân quả, đối đầu Quỷ Vương</div>
+          </div>
+          <div class="realm-box">
+            <div class="num">Cấp 6</div>
+            <div class="rname">Vô Tướng</div>
+            <div class="rdesc">Chi phối ranh giới Thực – Ảo</div>
+          </div>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <span class="pill accent">Phe Chính Đạo</span>
             <div class="faction-list">
-              <div class="faction-row"><strong>Thanh Hư Đạo Tông (Bắc Cảnh)</strong><span>Lôi Pháp, Phù Lục, Trừ Tà Kiếm · Cai quản Trấn Ma Tháp.</span></div>
-              <div class="faction-row"><strong>Khâm Thiên Giám (Đông Đô)</strong><span>Đạo sĩ triều đình · Điều tra án quỷ, trận pháp, âm mưu cung đình.</span></div>
-              <div class="faction-row"><strong>Tĩnh Tâm Cổ Tự (Trung Châu / Cực Tây)</strong><span>Tăng nhân phá huyễn · Thanh lọc Tâm Cảnh, giải nguyền.</span></div>
+              <div class="faction-row"><strong>Thanh Hư Đạo Tông (Bắc Cảnh)</strong><span>Lôi Pháp, Phù Lục, Trừ Tà Kiếm
+                  · Cai quản Trấn Ma Tháp.</span></div>
+              <div class="faction-row"><strong>Khâm Thiên Giám (Đông Đô)</strong><span>Đạo sĩ triều đình · Điều tra án
+                  quỷ, trận pháp, âm mưu cung đình.</span></div>
+              <div class="faction-row"><strong>Tĩnh Tâm Cổ Tự (Trung Châu / Cực Tây)</strong><span>Tăng nhân phá huyễn ·
+                  Thanh lọc Tâm Cảnh, giải nguyền.</span></div>
             </div>
           </div>
 
           <div class="card">
             <span class="pill gold">Phe Trung Lập · Giang Hồ</span>
             <div class="faction-list">
-              <div class="faction-row"><strong>Bách Độc Cổ Trại (Nam Cương)</strong><span>Cổ trùng, vu thuật, đan độc · Chỉ trọng ân oán và giao dịch ngang giá.</span></div>
-              <div class="faction-row"><strong>Vô Thường Các (Quỷ Thị &amp; Cảng Biển)</strong><span>Chợ đen pháp khí cấm, tình báo yêu ma và buôn bán tuổi thọ.</span></div>
-              <div class="faction-row"><strong>Tầm Long Phái (Tây Cảnh)</strong><span>Đạo mộ phong thủy · Phá cơ quan cổ mộ, săn cổ khí và bản đồ bí cảnh.</span></div>
+              <div class="faction-row"><strong>Bách Độc Cổ Trại (Nam Cương)</strong><span>Cổ trùng, vu thuật, đan độc ·
+                  Chỉ trọng ân oán và giao dịch ngang giá.</span></div>
+              <div class="faction-row"><strong>Vô Thường Các (Quỷ Thị &amp; Cảng Biển)</strong><span>Chợ đen pháp khí
+                  cấm, tình báo yêu ma và buôn bán tuổi thọ.</span></div>
+              <div class="faction-row"><strong>Tầm Long Phái (Tây Cảnh)</strong><span>Đạo mộ phong thủy · Phá cơ quan cổ
+                  mộ, săn cổ khí và bản đồ bí cảnh.</span></div>
             </div>
           </div>
 
           <div class="card">
             <span class="pill">Phe Tà Giáo &amp; Quỷ Đạo</span>
             <div class="faction-list">
-              <div class="faction-row"><strong>Huyết Huyễn Giáo (Nam Cương)</strong><span>Cuồng tín muốn xé toạc Vết Nứt Chân Huyễn · Huyết tế &amp; ảo thuật.</span></div>
-              <div class="faction-row"><strong>Luyện Thi Môn (Tây Cảnh)</strong><span>Ngự quỷ, luyện cương thi cổ tướng tại Bạch Cốt Địa Cung.</span></div>
-              <div class="faction-row"><strong>Vô Diện Hội (Đông Đô &amp; Đảo Ảnh Thành)</strong><span>Sát thủ quỷ tu đánh cắp khuôn mặt và ký ức của quyền quý.</span></div>
+              <div class="faction-row"><strong>Huyết Huyễn Giáo (Nam Cương)</strong><span>Cuồng tín muốn xé toạc Vết Nứt
+                  Chân Huyễn · Huyết tế &amp; ảo thuật.</span></div>
+              <div class="faction-row"><strong>Luyện Thi Môn (Tây Cảnh)</strong><span>Ngự quỷ, luyện cương thi cổ tướng
+                  tại Bạch Cốt Địa Cung.</span></div>
+              <div class="faction-row"><strong>Vô Diện Hội (Đông Đô &amp; Đảo Ảnh Thành)</strong><span>Sát thủ quỷ tu
+                  đánh cắp khuôn mặt và ký ức của quyền quý.</span></div>
             </div>
           </div>
         </div>
@@ -612,7 +1002,8 @@
         <div class="eyebrow">Khởi Tạo Nhanh</div>
         <h2 class="sec-title">Công Cụ Tạo Hồ Sơ Nhân Vật</h2>
         <p class="sec-lead">
-          Điền thông tin bên trái → sao chép mẫu bên phải dán làm tin nhắn đầu tiên trong Google AI Studio hoặc Gemini Gem.
+          Điền thông tin bên trái → sao chép mẫu bên phải dán làm tin nhắn đầu tiên trong Google AI Studio hoặc Gemini
+          Gem.
           <em>(5 chỉ số sẽ được AI tự tung ngẫu nhiên 1d6 + 6 để đảm bảo cân bằng.)</em>
         </p>
 
@@ -624,8 +1015,25 @@
                 <input id="fName" type="text" placeholder="vd: Thẩm Lãng" />
               </div>
               <div class="field">
-                <label for="fAge">Giới tính / Tuổi</label>
-                <input id="fAge" type="text" placeholder="vd: Nam / 24 tuổi" />
+                <label for="fRace">Chủng tộc</label>
+                <select id="fRace">
+                  <option value="Nhân Tộc">Nhân Tộc (+1 Ngộ Tính · Cân bằng)</option>
+                  <option value="Tiên Tộc (Trích Tiên / Hậu Duệ Tiên Mạch)">Tiên Tộc / Trích Tiên (+2 Linh, -1 Thể)
+                  </option>
+                  <option value="Quỷ Tộc (Hóa Quỷ / Bán Quỷ)">Quỷ Tộc (+2 Thần Thức · Bất lão)</option>
+                  <option value="Thú Tộc (Yêu Thú Hóa Hình)">Thú Tộc (+2 Thể, +1 Thân Pháp, -1 Ngộ)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="fAge">Giới tính / Cốt Linh (Tuổi cốt)</label>
+                <input id="fAge" type="text" placeholder="vd: Nam / Cốt linh 24 tuổi" />
+              </div>
+              <div class="field">
+                <label for="fPowers">Sức mạnh / Thuật pháp sở trường</label>
+                <input id="fPowers" type="text"
+                  placeholder="vd: Kiếm Thuật · Phù Lục (hoặc Tơ Quỷ Trói · Huyễn Thuật)" />
               </div>
             </div>
             <div class="form-row">
@@ -663,7 +1071,8 @@
             </div>
             <div class="field">
               <label for="fStory">Tiểu sử (Backstory)</label>
-              <textarea id="fStory" placeholder="Biến cố quá khứ khiến nhân vật bước lên con đường trừ tà..."></textarea>
+              <textarea id="fStory"
+                placeholder="Biến cố quá khứ khiến nhân vật bước lên con đường trừ tà..."></textarea>
             </div>
             <div class="field">
               <label for="fGoal">Mục tiêu hiện tại</label>
@@ -671,7 +1080,8 @@
             </div>
             <div class="field">
               <label for="fSecret">Bí mật / Điểm yếu (NPC không tự biết)</label>
-              <input id="fSecret" type="text" placeholder="vd: Nghe thấy giọng nói từ Huyễn Giới khi Tâm Cảnh thấp..." />
+              <input id="fSecret" type="text"
+                placeholder="vd: Nghe thấy giọng nói từ Huyễn Giới khi Tâm Cảnh thấp..." />
             </div>
             <div class="field" style="margin-bottom:0;">
               <label for="fBonds">Quan hệ / Ân oán ban đầu</label>
@@ -685,7 +1095,8 @@
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
               <button type="button" class="btn btn-primary" id="copyProfileBtn">Sao chép Hồ Sơ</button>
               <button type="button" class="btn" id="fillSampleBtn">Điền mẫu Thẩm Lãng</button>
-              <span id="copyStatus" style="font-size:0.86rem;color:var(--ok);font-weight:600;" aria-live="polite"></span>
+              <span id="copyStatus" style="font-size:0.86rem;color:var(--ok);font-weight:600;"
+                aria-live="polite"></span>
             </div>
           </div>
         </div>
@@ -703,23 +1114,28 @@
             <span class="pill accent">Bước 1</span>
             <h3 style="margin-top:10px;">Tạo &amp; Khóa Hồ Sơ Nhân Vật</h3>
             <p>
-              Gửi Profile vừa tạo ở trên để AI tự tung <code>1d6 + 6</code> và xuất khối <code>&lt;character_profile&gt;</code>.
-              Dán khối XML đó xuống cuối System Instructions <em>(hoặc nhắn thẳng <strong>Bắt đầu</strong>)</em> để mở cảnh đầu tiên tại Thanh Khê Trấn.
+              Gửi Profile vừa tạo ở trên để AI tự tung <code>1d6 + 6</code> và xuất khối
+              <code>&lt;character_profile&gt;</code>.
+              Dán khối XML đó xuống cuối System Instructions <em>(hoặc nhắn thẳng <strong>Bắt đầu</strong>)</em> để mở
+              cảnh đầu tiên tại Thanh Khê Trấn.
             </p>
           </div>
           <div class="card">
             <span class="pill accent">Bước 2</span>
             <h3 style="margin-top:10px;">Nhập Vai Tự Do &amp; Trừ Tà</h3>
             <p>
-              Không có menu A/B — cứ tự do viết hành động, lời thoại và mưu kế. Chủ động cân bằng <strong>Tâm Cảnh</strong>
-              để bước qua ranh giới Dương Gian – Huyễn Giới, gọi <code>/hud</code>, <code>/map</code> hay <code>/dark</code> bất cứ lúc nào.
+              Không có menu A/B — cứ tự do viết hành động, lời thoại và mưu kế. Chủ động cân bằng <strong>Tâm
+                Cảnh</strong>
+              để bước qua ranh giới Dương Gian – Huyễn Giới, gọi <code>/hud</code>, <code>/map</code> hay
+              <code>/dark</code> bất cứ lúc nào.
             </p>
           </div>
           <div class="card">
             <span class="pill accent">Bước 3</span>
             <h3 style="margin-top:10px;">Chuyển Sinh Sang Phòng Mới</h3>
             <p>
-              Khi phiên chat đã dài (50–100+ lượt), gửi <strong>Lệnh Chuyển Sinh 10 mục</strong> để AI tổng kết toàn bộ số liệu,
+              Khi phiên chat đã dài (50–100+ lượt), gửi <strong>Lệnh Chuyển Sinh 10 mục</strong> để AI tổng kết toàn bộ
+              số liệu,
               diễn biến và ranh giới nhận thức từng NPC, rồi dán sang phòng chat mới chơi tiếp liền mạch.
             </p>
           </div>
@@ -745,7 +1161,8 @@
               </tr>
               <tr>
                 <td><code>/dark nặng</code> · <code>/dark vừa</code> · <code>/dark nhẹ</code></td>
-                <td>Điều chỉnh độ khắc nghiệt phong kiến và mức độ kinh dị máu me (gõ riêng hoặc kèm cuối lời thoại).</td>
+                <td>Điều chỉnh độ khắc nghiệt phong kiến và mức độ kinh dị máu me (gõ riêng hoặc kèm cuối lời thoại).
+                </td>
               </tr>
               <tr>
                 <td><code>(OOC: ...)</code></td>
@@ -888,7 +1305,7 @@
       });
 
       // Profile Builder
-      const fieldIds = ["fName", "fAge", "fOrigin", "fPath", "fLook", "fTrait", "fStory", "fGoal", "fSecret", "fBonds"];
+      const fieldIds = ["fName", "fRace", "fAge", "fPowers", "fOrigin", "fPath", "fLook", "fTrait", "fStory", "fGoal", "fSecret", "fBonds"];
 
       function updateProfilePreview() {
         const val = function (id, fb) {
@@ -898,11 +1315,13 @@
         const text = [
           "[HỒ SƠ NHÂN VẬT — BẮT ĐẦU GAME]",
           "- Tên: " + val("fName", "(Điền tên nhân vật)"),
-          "- Giới tính / Tuổi: " + val("fAge", "(Nam/Nữ / Tuổi)"),
+          "- Chủng tộc: " + val("fRace", "Nhân Tộc"),
+          "- Giới tính / Cốt Linh (Tuổi cốt): " + val("fAge", "(Nam/Nữ / Cốt linh)"),
           "- Ngoại hình & Dấu ấn nhận diện: " + val("fLook", "(Mô tả ngoại hình)"),
           "- Tính cách & Khẩu khí: " + val("fTrait", "(Tính cách & cách nói chuyện)"),
           "- Xuất thân: " + val("fOrigin", "Tán Tu"),
           "- Đạo Lộ khởi đầu: " + val("fPath", "Chính Đạo"),
+          "- Sức mạnh / Thuật pháp sở trường: " + val("fPowers", "(vd: Kiếm Thuật · Phù Lục / Huyễn Thuật · Tơ Quỷ Trói)"),
           "- Tiểu sử (Backstory): " + val("fStory", "(Tóm tắt quá khứ)"),
           "- Mục tiêu hiện tại: " + val("fGoal", "(Mục tiêu hành tẩu)"),
           "- Bí mật / Điểm yếu (chỉ AI biết, NPC không tự biết): " + val("fSecret", "(Bí mật riêng)"),
@@ -919,7 +1338,9 @@
 
       document.getElementById("fillSampleBtn").addEventListener("click", function () {
         document.getElementById("fName").value = "Thẩm Lãng";
-        document.getElementById("fAge").value = "Nam / 24 tuổi";
+        document.getElementById("fRace").value = "Nhân Tộc";
+        document.getElementById("fAge").value = "Nam / Cốt linh 24 tuổi";
+        document.getElementById("fPowers").value = "Kiếm Thuật (Thanh Phong Kiếm Quyết) · Hỏa Sát Phù";
         document.getElementById("fOrigin").value = "Tán Tu";
         document.getElementById("fPath").value = "Chính Đạo";
         document.getElementById("fLook").value = "Dáng cao gầy, đạo bào xám bạc sờn gấu, lòng bàn tay trái có vết bớt đen hình mắt nhắm lạnh buốt khi âm khí tới gần.";
@@ -951,4 +1372,5 @@
     })();
   </script>
 </body>
+
 </html>
