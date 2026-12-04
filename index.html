@@ -819,6 +819,24 @@
             </p>
           </div>
         </div>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="card">
+            <span class="pill accent">Thể Chất Đặc Biệt</span>
+            <h3 style="margin-top:8px;font-size:1.05rem;">6 Thể Chất (Chọn hoặc 1d6)</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0;">Kiếm Tâm Thông Minh, Thuần Âm Chi Thể, Bách Độc Bất Xâm, Huyết Mạch Cổ Tiên, Âm Dương Đồng Tử, Phàm Thai Vô Tướng — mỗi thể chất đều có lợi thế lẫn mầm họa.</p>
+          </div>
+          <div class="card">
+            <span class="pill gold">Đồng Hành &amp; Huyết Khế</span>
+            <h3 style="margin-top:8px;font-size:1.05rem;">Bản Mệnh Pháp Bảo · Đạo Lữ Dị Tộc</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0;">Kết khế 1 Kiếm Linh / Tiểu Quỷ / Bản Mệnh Cổ / Linh Thú có tính cách riêng; cho phép lập Huyết Khế Đạo Lữ xuyên chủng tộc (chia sẻ MP &amp; cảm ứng Thực–Ảo).</p>
+          </div>
+          <div class="card">
+            <span class="pill">Thiên Kiêu &amp; Tâm Ma</span>
+            <h3 style="margin-top:8px;font-size:1.05rem;">Bách Hiểu Bảng · Tâm Ma Độc Bản</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin:0;">Cốt linh trẻ lập chiến công lên Bách Hiểu Bảng (hoặc Tróc Nã Lệnh); Tâm Ma hóa thành chính bóng ma quá khứ trong hồ sơ để dụ dỗ khi đột phá.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1035,6 +1053,18 @@
                 <input id="fPowers" type="text"
                   placeholder="vd: Kiếm Thuật · Phù Lục (hoặc Tơ Quỷ Trói · Huyễn Thuật)" />
               </div>
+            </div>
+            <div class="field">
+              <label for="fPhysique">Thể chất đặc biệt</label>
+              <select id="fPhysique">
+                <option value="Ngẫu nhiên (Quản Trò tung 1d6)">Ngẫu nhiên (Quản Trò tung 1d6)</option>
+                <option value="Kiếm Tâm Thông Minh">Kiếm Tâm Thông Minh (+2 Kiếm Thuật · Dễ bị khiêu chiến)</option>
+                <option value="Thuần Âm Chi Thể">Thuần Âm Chi Thể (+20% Tu Vi Quỷ Đạo · Thu hút lệ quỷ)</option>
+                <option value="Bách Độc Bất Xâm">Bách Độc Bất Xâm (+4 kháng độc · Đan dược giảm 25%)</option>
+                <option value="Huyết Mạch Cổ Tiên">Huyết Mạch Cổ Tiên (+20% hồi MP · Bị săn linh huyết)</option>
+                <option value="Âm Dương Đồng Tử">Âm Dương Đồng Tử (Thấy Huyễn Giới cả khi Thanh Minh)</option>
+                <option value="Phàm Thai Vô Tướng">Phàm Thai Vô Tướng (Ẩn chân thân · Tự do kiêm tu)</option>
+              </select>
             </div>
             <div class="form-row">
               <div class="field">
@@ -1305,7 +1335,7 @@
       });
 
       // Profile Builder
-      const fieldIds = ["fName", "fRace", "fAge", "fPowers", "fOrigin", "fPath", "fLook", "fTrait", "fStory", "fGoal", "fSecret", "fBonds"];
+      const fieldIds = ["fName", "fRace", "fPhysique", "fAge", "fPowers", "fOrigin", "fPath", "fLook", "fTrait", "fStory", "fGoal", "fSecret", "fBonds"];
 
       function updateProfilePreview() {
         const val = function (id, fb) {
@@ -1316,6 +1346,7 @@
           "[HỒ SƠ NHÂN VẬT — BẮT ĐẦU GAME]",
           "- Tên: " + val("fName", "(Điền tên nhân vật)"),
           "- Chủng tộc: " + val("fRace", "Nhân Tộc"),
+          "- Thể chất đặc biệt: " + val("fPhysique", "Ngẫu nhiên (Quản Trò tung 1d6)"),
           "- Giới tính / Cốt Linh (Tuổi cốt): " + val("fAge", "(Nam/Nữ / Cốt linh)"),
           "- Ngoại hình & Dấu ấn nhận diện: " + val("fLook", "(Mô tả ngoại hình)"),
           "- Tính cách & Khẩu khí: " + val("fTrait", "(Tính cách & cách nói chuyện)"),
@@ -1339,6 +1370,7 @@
       document.getElementById("fillSampleBtn").addEventListener("click", function () {
         document.getElementById("fName").value = "Thẩm Lãng";
         document.getElementById("fRace").value = "Nhân Tộc";
+        document.getElementById("fPhysique").value = "Âm Dương Đồng Tử";
         document.getElementById("fAge").value = "Nam / Cốt linh 24 tuổi";
         document.getElementById("fPowers").value = "Kiếm Thuật (Thanh Phong Kiếm Quyết) · Hỏa Sát Phù";
         document.getElementById("fOrigin").value = "Tán Tu";
